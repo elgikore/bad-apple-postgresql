@@ -29,5 +29,33 @@ using var ffmpeg = new Process();
 ffmpeg.StartInfo = ffmpegArgs;
 ffmpeg.Start();
 
-ffmpeg.WaitForExit();
-ffmpeg.Close();
+// Pipe handling
+int frameSize = Convert.ToInt32(width) * Convert.ToInt32(height);
+
+var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
+byte[] framebuffer = new byte[frameSize];
+int frameIdx = 0;
+
+while (true)
+{
+    // Since it isn't guaranteed to have a full frame size when reading, need to account for it
+    
+    int bytesRead = 0;
+
+    while (bytesRead < frameSize)
+    {
+        // frameSize - bytesRead only copies what's left in case nBytes is less than frameSize
+        int nBytes = ffmpegStdout.Read(framebuffer, bytesRead, frameSize - bytesRead);
+        
+        if (nBytes == 0) break; // End of frame
+        
+        bytesRead += nBytes;
+    }
+    
+    if (bytesRead < frameSize) break; // End of file
+    
+    
+    
+    
+    frameIdx++;
+}
