@@ -2,14 +2,18 @@
 
 using System.Diagnostics;
 
+
 // IN/OUT file paths
-string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}";
+string projectDirectory = Directory.GetParent(Directory.GetCurrentDirectory())! // from /bin/debug/...
+    .Parent!
+    .Parent!
+    .FullName;
+
 const string outLocationFileName = "output.mp4";
-string outLocation = Directory.GetParent(
-    Directory.GetCurrentDirectory())! // from /bin/debug/...
-    .Parent!
-    .Parent!
-    .FullName + outLocationFileName;
+string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}";
+string outLocation = projectDirectory + outLocationFileName;
+
+
 
 // ffmpeg filters
 const string width = "240";
