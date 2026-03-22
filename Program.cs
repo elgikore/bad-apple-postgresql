@@ -17,6 +17,7 @@ string outLocation = projectDirectory + outLocationFileName;
 // ffmpeg filters
 const string width = "240";
 const string height = "180";
+const string fps = "fps=30";
 const string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
 const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
 const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses either
@@ -25,7 +26,7 @@ const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup arti
 var ffmpegArgs = new ProcessStartInfo
 {
     FileName = "ffmpeg",
-    Arguments = $"-i \"{fileLocation}\" -vf \"{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" \"{outLocation}\"",
+    Arguments = $"-i \"{fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" \"{outLocation}\"",
     RedirectStandardOutput = false,
     UseShellExecute = false,
     CreateNoWindow = true
