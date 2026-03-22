@@ -4,14 +4,7 @@ using System.Diagnostics;
 
 
 // IN/OUT file paths
-string projectDirectory = Directory.GetParent(Directory.GetCurrentDirectory())! // from /bin/debug/...
-    .Parent!
-    .Parent!
-    .FullName;
-
-const string outLocationFileName = "/output.mp4";
 string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}";
-string outLocation = projectDirectory + outLocationFileName;
 
 
 // ffmpeg filters
@@ -26,8 +19,8 @@ const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup arti
 var ffmpegArgs = new ProcessStartInfo
 {
     FileName = "ffmpeg",
-    Arguments = $"-i \"{fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" \"{outLocation}\"",
-    RedirectStandardOutput = false,
+    Arguments = $"-i \"{fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -",
+    RedirectStandardOutput = true,
     UseShellExecute = false,
     CreateNoWindow = true
 };
