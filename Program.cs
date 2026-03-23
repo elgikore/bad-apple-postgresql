@@ -3,6 +3,7 @@
 using System.Diagnostics;
 using System.Text;
 using CommunityToolkit.HighPerformance;
+using Npgsql;
 
 // Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
 string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -83,3 +84,19 @@ while (true)
 }
 
 File.WriteAllText($"{folderPath}/bad_apple.jsonl", sbJson.ToString());
+
+// This should be the exact details or else the whole script fails
+string connString = "Host=localhost;Port=5432;Database=myDatabaseName;Username=myuser;Password=mypassword";
+
+using var conn = new NpgsqlConnection(connString);
+conn.Open();
+
+using var cmd = new NpgsqlCommand(
+    "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", conn);
+
+foreach (var line in File.ReadLines($"{folderPath}/bad_apple.jsonl"))
+{
+    cmd.Parameters.Clear();
+    cmd.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
+    cmd.ExecuteNonQuery();
+}
