@@ -5,15 +5,15 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
 
-// IN/OUT file paths
-string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}";
+// Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
+string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/bad_apple.mp4";
 
 
 // ffmpeg filters
-const string width = "240";
-const string height = "180";
+const int width = 240;
+const int height = 180;
 const string fps = "fps=30";
-const string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
+string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
 const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
 const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses either
                                                                  // black or white
@@ -32,7 +32,7 @@ ffmpeg.StartInfo = ffmpegArgs;
 ffmpeg.Start();
 
 // Pipe handling
-int frameSize = Convert.ToInt32(width) * Convert.ToInt32(height); // Grayscale
+int frameSize = width * height; // Grayscale
 
 var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
 byte[] framebuffer = new byte[frameSize];
@@ -54,12 +54,10 @@ while (true)
     }
     
     if (bytesRead < frameSize) break; // End of file
-    
-    using (var image = Image.LoadPixelData<L8>(framebuffer, 240, 180))
-    {
-        image.Save("debug_frame.jpg"); // saves as JPEG
-    }
-    
-    
+
+    using var image = Image.LoadPixelData<L8>(framebuffer, width, height);
+    image.Save($"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/debug_frame.jpg");
+
+
     // frameIdx++;
 }
