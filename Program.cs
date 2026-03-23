@@ -98,12 +98,20 @@ string connString = "Host=localhost;Port=5432;Database=myDatabaseName;Username=m
 using var conn = new NpgsqlConnection(connString);
 conn.Open();
 
-using var cmd = new NpgsqlCommand(
+string projectPath = Directory.GetParent(Directory.GetCurrentDirectory())! // from /bin/debug/...
+    .Parent!
+    .Parent!
+    .FullName;
+
+using var setupData = new NpgsqlCommand(File.ReadAllText($"{projectPath}/load_needed_things.sql"), conn);
+using var addData = new NpgsqlCommand(
     "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", conn);
+
+setupData.ExecuteNonQuery();
 
 foreach (var line in File.ReadLines($"{folderPath}/bad_apple.jsonl"))
 {
-    cmd.Parameters.Clear();
-    cmd.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
-    cmd.ExecuteNonQuery();
+    addData.Parameters.Clear();
+    addData.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
+    addData.ExecuteNonQuery();
 }
