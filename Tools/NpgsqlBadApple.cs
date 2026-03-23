@@ -6,9 +6,10 @@ public class NpgsqlBadApple : IDisposable
 {
     // This should be the exact details or else the whole script fails
     private const string ConnString = "Host=localhost;Port=5432;Database=myDatabaseName;Username=myuser;Password=mypassword";
+    
     private readonly NpgsqlConnection _conn;
     private readonly string _loadNeededSqlScript;
-    private string _jsonlPath;
+    private readonly string _jsonlPath;
 
     public NpgsqlBadApple(string projectPath, string jsonlPath)
     {
