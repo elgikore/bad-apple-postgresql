@@ -51,9 +51,15 @@ public class FfmpegBadApple
         using var ffmpeg = new Process();
         ffmpeg.StartInfo = ffmpegArgs;
         ffmpeg.Start();
+        var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
+        
+        var sbJson = FfmpegStreamToJson(ffmpegStdout, blackColor, whiteColor);
+        ffmpeg.Close();
+        
+        File.WriteAllText($"{_folderPath}/bad_apple.jsonl", sbJson.ToString());
     }
 
-    public StringBuilder FfmpegStreamToJson(Stream ffmpegStdout, string blackColor, string whiteColor)
+    private StringBuilder FfmpegStreamToJson(Stream ffmpegStdout, string blackColor, string whiteColor)
     {
         var sbJson = new StringBuilder();
         var sbFrameData = new StringBuilder();
@@ -80,13 +86,12 @@ public class FfmpegBadApple
     
             if (bytesRead < frameSize) break; // End of file
             #endregion
-            
-            var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape but only 2D
 
+            #region WriteJson
+            var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape but only 2D
             sbJson.Append("{ ");
             sbJson.Append($"\"frame{frameIdx}\" : [");
-    
-    
+            
             for (int rowI = 0; rowI < height; rowI++)
             {
                 sbFrameData.Append("{ ");
@@ -97,18 +102,21 @@ public class FfmpegBadApple
                     sbFrameData.Append($"\"col{colI}\" : \"{color}\", ");
                 }
         
-                sbFrameData.Remove(sbFrameData.Length - 2, 2); // remove last comma
+                RemoveLastComma(sbFrameData);
                 sbFrameData.Append(" }, ");
             }
 
             sbJson.Append(sbFrameData);
-            sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
+            RemoveLastComma(sbJson);
             sbJson.Append("]}\n");
+            
             sbFrameData.Clear(); // Reset frame entry
-    
             frameIdx++;
+            #endregion
         }
         
         return sbJson;
     }
+
+    private static void RemoveLastComma(StringBuilder sb) { sb.Remove(sb.Length - 2, 2); }
 }
