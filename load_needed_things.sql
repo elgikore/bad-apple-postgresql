@@ -27,7 +27,8 @@ RETURNS TABLE (
     col5 CHAR(17), col6 CHAR(17), col7 CHAR(17), col8 CHAR(17), col9 CHAR(17),
     col10 CHAR(17), col11 CHAR(17), col12 CHAR(17), col13 CHAR(17), col14 CHAR(17),
     col15 CHAR(17), col16 CHAR(17), col17 CHAR(17), col18 CHAR(17), col19 CHAR(17),
-    col20 CHAR(17)
+    col20 CHAR(17), col21 CHAR(17), col22 CHAR(17), col23 CHAR(17), col24 CHAR(17),
+    col25 CHAR(17)
 ) AS $$
 DECLARE
     Frame JSONB;
@@ -44,7 +45,7 @@ BEGIN
         ', '
     )
     INTO ColNames
-    FROM generate_series(0, 20) AS g(colNum);
+    FROM generate_series(0, 25) AS g(colNum);
 
     Frame_Num := format('frame%s', frame_i);
 
