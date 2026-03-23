@@ -19,7 +19,7 @@ CREATE TABLE Bad_Apple_Frame_Table (
 );
 
 
-DROP FUNCTION expand_bad_apple_frame(frame_i int);
+DROP FUNCTION IF EXISTS expand_bad_apple_frame(frame_i int);
 CREATE OR REPLACE FUNCTION expand_bad_apple_frame(frame_i int)
 RETURNS TABLE (
     -- Need to hardcode colNames
