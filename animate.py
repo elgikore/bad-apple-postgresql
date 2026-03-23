@@ -11,7 +11,7 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(200):
+for i in range(TOTAL_FRAMES):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
