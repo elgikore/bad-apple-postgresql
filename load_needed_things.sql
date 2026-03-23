@@ -15,7 +15,7 @@ END $$;
 DROP TABLE IF EXISTS Bad_Apple_Frame_Table;
 CREATE TABLE Bad_Apple_Frame_Table (
     Frame_Id SERIAL PRIMARY KEY,
-    Frame_Data TEXT
+    Frame_Data JSONB
 );
 
 
@@ -30,9 +30,9 @@ RETURNS TABLE (
     col20 CHAR(17)
 ) AS $$
 DECLARE
-    Frame TEXT; -- Contains JSON
+    Frame JSONB;
     ColNames TEXT;
-    Frame_Num TEXT;
+    Frame_Num VARCHAR(10);
     Sql TEXT;
 BEGIN
     -- The ID starts at 1
