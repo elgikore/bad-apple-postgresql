@@ -48,6 +48,7 @@ BEGIN
 
     Frame_Num := format('frame%s', frame_i);
 
+    -- Format the string first and execute it
     Sql := format('SELECT * FROM json_table(%L::jsonb->''%s'', ''$[*]'' COLUMNS (%s))', Frame, Frame_Num, ColNames);
     RETURN QUERY EXECUTE Sql;
 END;
