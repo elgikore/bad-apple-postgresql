@@ -11,10 +11,15 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(TOTAL_FRAMES):
+for i in range(200):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
     pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i});")
-    pyautogui.hotkey("shift", "enter")
+    pyautogui.hotkey("ctrl", "a")
+    
+    # SQLTools Specific
+    pyautogui.hotkey("ctrl", "e")
+    pyautogui.hotkey("ctrl", "e")
+    
     print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}. ", end='\r', flush=True)
