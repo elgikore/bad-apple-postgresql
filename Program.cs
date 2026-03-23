@@ -64,12 +64,13 @@ while (true)
     var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape
 
     sbJson.Append($"\"frame{frameIdx}\" : [");
-    sbFrameData.Append("{ ");
     
     
-    for (int rowI = 0; rowI < 1; rowI++)
+    for (int rowI = 0; rowI < 2; rowI++)
     {
-        for (int colI = 0; colI < 1; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
+        sbFrameData.Append("{ ");
+        
+        for (int colI = 0; colI < 10; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
         
         sbFrameData.Remove(sbFrameData.Length - 2, 2); // remove last comma
         sbFrameData.Append(" }, ");
@@ -78,7 +79,7 @@ while (true)
     sbJson.Append(sbFrameData);
     sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
     sbJson.Append("],\n");
-    sbFrameData.Clear();
+    sbFrameData.Clear(); // Reset frame entry
     
     frameIdx++;
 }
