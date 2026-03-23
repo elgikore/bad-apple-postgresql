@@ -63,21 +63,20 @@ public class FfmpegBadApple
         
         JsonlPath = Path.Combine(_folderPath, "bad_apple.jsonl");
         File.WriteAllText(JsonlPath, sbJson.ToString());
-        Console.WriteLine($"Saved JSONL to {JsonlPath}");
+        Console.WriteLine($"Saved JSONL to {JsonlPath}.");
     }
 
     private StringBuilder FfmpegStreamToJson(Stream ffmpegStdout, string blackColor, string whiteColor)
     {
         var sbJson = new StringBuilder();
         var sbFrameData = new StringBuilder();
-        var stopwatch = new Stopwatch();
-        long lastFrameRenderTimeMs = 0;
+        var stopwatchTimeDiff = new TimeDiff();
         
         const int frameSize = Width * Height;
         byte[] framebuffer = new byte[frameSize]; // Grayscale
         int frameIdx = 0;
         
-        stopwatch.Start();
+        stopwatchTimeDiff.Start();
         while (true)
         {
             #region ReadBuffer
@@ -122,14 +121,15 @@ public class FfmpegBadApple
             
             sbFrameData.Clear(); // Reset frame entry
 
-            var diffLastFrameRenderTime = stopwatch.ElapsedMilliseconds - lastFrameRenderTimeMs;
-            Console.Write($@"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatch.Elapsed:mm\:ss\.fff}");
+            var diffLastFrameRenderTime = stopwatchTimeDiff.GetLastFrameRenderMsAndUpdate();
+            Console.Write($"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
             Console.WriteLine($@", Frame Render Time: {diffLastFrameRenderTime} ms)");
             
             frameIdx++;
-            lastFrameRenderTimeMs = diffLastFrameRenderTime;
             #endregion
         }
+        
+        stopwatchTimeDiff.Stop();
         
         return sbJson;
     }

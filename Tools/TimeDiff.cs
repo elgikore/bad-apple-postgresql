@@ -4,7 +4,7 @@ namespace BadApplePostgreSql.Tools;
 
 public class TimeDiff
 {
-    private Stopwatch _stopwatch = new Stopwatch();
+    private readonly Stopwatch _stopwatch = new Stopwatch();
     private long _lastFrameRenderTimeMs = 0;
     
     public void Start() { _stopwatch.Start(); }
