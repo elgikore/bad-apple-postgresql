@@ -15,4 +15,4 @@ for i in range(TOTAL_FRAMES):
     pyautogui.hotkey("ctrl", "a")
     pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i});")
     pyautogui.hotkey("shift", "enter")
-    print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}.", end='\r')
+    print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}.", end='\r', flush=True)
