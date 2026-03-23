@@ -12,9 +12,14 @@ string projectPath = Directory.GetParent(Directory.GetCurrentDirectory())! // fr
     .Parent!
     .FullName;
 
+var totalTime = new TimeDiff();
+totalTime.Start();
 
 var ffmpegBadApple = new FfmpegBadApple(folderPath);
 ffmpegBadApple.ConvertToJson();
 
 using var npgsqlBadApple = new NpgsqlBadApple(projectPath, ffmpegBadApple.JsonlPath);
 npgsqlBadApple.SetupAndAddData();
+
+Console.WriteLine($"Finished task in {totalTime.FormattedElapsedTime()}. Please run the Python script to animate.");
+totalTime.Stop();
