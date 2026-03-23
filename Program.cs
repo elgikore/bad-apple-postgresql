@@ -22,7 +22,7 @@ const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup arti
 var ffmpegArgs = new ProcessStartInfo
 {
     FileName = "ffmpeg",
-    Arguments = $"-ss 5 -i \"{fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -frames:v 1 -",
+    Arguments = $"-ss 5 -i \"{fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -frames:v 2 -",
     RedirectStandardOutput = true,
     UseShellExecute = false,
     CreateNoWindow = true
@@ -37,14 +37,12 @@ int frameSize = width * height; // Grayscale
 
 var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
 byte[] framebuffer = new byte[frameSize];
-// int frameIdx = 0;
+int frameIdx = 0;
 
 var sbJson = new StringBuilder();
-var sbFrameRow = new StringBuilder();
-var sbFrameCol = new StringBuilder();
+var sbFrameData = new StringBuilder();
 
-sbJson.Append("{");
-sbFrameRow.Append("{ ");
+sbJson.Append("{\n");
 
 while (true)
 {
@@ -63,20 +61,29 @@ while (true)
     
     if (bytesRead < frameSize) break; // End of file
     
-    var framebuffer2d = new Span2D<byte>(framebuffer, height, width);
+    var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape
 
-    for (int i = 50; i < 51; i++)
-    {
-        for (int j = 0; j < width; j++)
-        {
-            sbFrameRow.Append($"\"col{j}\" : {framebuffer2d[i, j]}, ");
-        }
-        
-        sbFrameRow.Remove(sbFrameRow.Length - 2, 2); // remove last comma
-        sbFrameRow.Append(" }");
-
-        Console.WriteLine(sbFrameRow.ToString());
-    }
+    sbJson.Append($"\"frame{frameIdx}\" : [");
+    sbFrameData.Append("{ ");
     
-    // frameIdx++;
+    
+    for (int rowI = 0; rowI < 1; rowI++)
+    {
+        for (int colI = 0; colI < 1; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
+        
+        sbFrameData.Remove(sbFrameData.Length - 2, 2); // remove last comma
+        sbFrameData.Append(" }, ");
+    }
+
+    sbJson.Append(sbFrameData);
+    sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
+    sbJson.Append("],\n");
+    sbFrameData.Clear();
+    
+    frameIdx++;
 }
+
+sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
+sbJson.Append("\n}");
+
+Console.WriteLine(sbJson.ToString());
