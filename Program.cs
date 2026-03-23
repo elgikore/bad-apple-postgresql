@@ -11,8 +11,8 @@ string fileLocation = $"{folderPath}/bad_apple.mp4";
 
 
 // ffmpeg filters
-const int width = 240;
-const int height = 180;
+const int width = 48;
+const int height = 136;
 const string fps = "fps=30";
 string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
 const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
