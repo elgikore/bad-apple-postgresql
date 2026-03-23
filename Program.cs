@@ -82,4 +82,4 @@ while (true)
     frameIdx++;
 }
 
-File.WriteAllText($"{folderPath}/bad_apple.json", sbJson.ToString());
+File.WriteAllText($"{folderPath}/bad_apple.jsonl", sbJson.ToString());
