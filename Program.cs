@@ -1,10 +1,17 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-using BadApplePostgreSql.Conversion;
+using BadApplePostgreSql.Tools;
 using Npgsql;
 
-// Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
+// Folder path that contains "bad_apple.mp4". Adjust if necessary
 string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+// Relative project path
+string projectPath = Directory.GetParent(Directory.GetCurrentDirectory())! // from .../bin/debug/...
+    .Parent!
+    .Parent!
+    .FullName;
+
 
 var ffmpegBadApple = new FfmpegBadApple(folderPath);
 ffmpegBadApple.ConvertToJson();
@@ -15,10 +22,7 @@ string connString = "Host=localhost;Port=5432;Database=myDatabaseName;Username=m
 using var conn = new NpgsqlConnection(connString);
 conn.Open();
 
-string projectPath = Directory.GetParent(Directory.GetCurrentDirectory())! // from /bin/debug/...
-    .Parent!
-    .Parent!
-    .FullName;
+
 
 using var setupData = new NpgsqlCommand(File.ReadAllText($"{projectPath}/load_needed_things.sql"), conn);
 using var addData = new NpgsqlCommand(
