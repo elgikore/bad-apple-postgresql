@@ -22,11 +22,32 @@ CREATE TABLE Bad_Apple_Frame_Table (
 DO $$
 DECLARE
     Frame TEXT;
+    Cols TEXT;
+    Frame_Num TEXT;
+    I INT := 0;
+    Sql TEXT;
 BEGIN
     FOR Frame IN (SELECT Frame_Data FROM Bad_Apple_Frame_Table) LOOP
-        RAISE NOTICE '%', Frame;
+        SELECT string_agg(
+            format('col%s INT PATH ''$.col%s''', colNum, colNum),
+            ', '
+        )
+        INTO Cols
+        FROM generate_series(0, 239) AS g(colNum);
+
+        Frame_Num := format('frame%s', I);
+
+
+        Sql := format('SELECT * FROM json_table(%L::jsonb, ''$[*]'' COLUMNS (%s))', Frame, Cols);
+
+        RAISE NOTICE 'SQL: %', sql;
+        QUERY EXECUTE sql;
+        
+        I := I + 1;
     END LOOP;
 END;
 $$ LANGUAGE plpgsql;
 
 ROLLBACK; -- In case something goes wrong
+
+SELECT * FROM Bad_Apple_Frame_Table;
