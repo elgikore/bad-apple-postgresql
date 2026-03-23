@@ -19,8 +19,9 @@ public class TimeDiff
     
     public long GetLastFrameRenderMsAndUpdate()
     {
-        long diffMs = _stopwatch.ElapsedMilliseconds - _lastFrameRenderTimeMs;
-        _lastFrameRenderTimeMs = diffMs;
+        long now = _stopwatch.ElapsedMilliseconds;
+        long diffMs = now - _lastFrameRenderTimeMs;
+        _lastFrameRenderTimeMs = now;
         
         return diffMs;
     }
