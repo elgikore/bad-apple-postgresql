@@ -43,7 +43,7 @@ public class FfmpegBadApple
         var ffmpegArgs = new ProcessStartInfo
         {
             FileName = "ffmpeg",
-            Arguments = $"-ss 5 -i \"{_fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -frames:v 2 -",
+            Arguments = $"-i \"{_fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -",
             RedirectStandardOutput = true,
             RedirectStandardError = true, // Discard stderr
             UseShellExecute = false,
