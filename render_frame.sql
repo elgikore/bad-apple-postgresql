@@ -1,1 +1,1 @@
-SELECT * FROM expand_bad_apple_frames(1);
+SELECT * FROM expand_bad_apple_frames(0);
