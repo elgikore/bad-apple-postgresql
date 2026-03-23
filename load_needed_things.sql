@@ -56,9 +56,3 @@ BEGIN
     RETURN QUERY EXECUTE Sql;
 END;
 $$ LANGUAGE plpgsql;
-
-SELECT * FROM expand_bad_apple_frames(1);
-
-ROLLBACK; -- In case something goes wrong
-
-SELECT * FROM Bad_Apple_Frame_Table;
