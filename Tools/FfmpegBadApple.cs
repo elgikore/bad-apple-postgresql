@@ -13,6 +13,7 @@ public class FfmpegBadApple
 
     private readonly string _folderPath;
     private readonly string _fileLocation;
+    public string JsonlPath { get; private set; }
 
     public FfmpegBadApple(string folderPath)
     {
@@ -20,6 +21,7 @@ public class FfmpegBadApple
         
         _folderPath = folderPath;
         _fileLocation = Path.Combine(_folderPath, "bad_apple.mp4");
+        JsonlPath = "";
     }
 
     public void ConvertToJson()
@@ -59,9 +61,9 @@ public class FfmpegBadApple
         var sbJson = FfmpegStreamToJson(ffmpegStdout, blackColor, whiteColor);
         ffmpeg.Close();
         
-        string jsonlPath = Path.Combine(_folderPath, "bad_apple.jsonl");
-        File.WriteAllText(jsonlPath, sbJson.ToString());
-        Console.WriteLine($"Saved JSONL to {jsonlPath}");
+        JsonlPath = Path.Combine(_folderPath, "bad_apple.jsonl");
+        File.WriteAllText(JsonlPath, sbJson.ToString());
+        Console.WriteLine($"Saved JSONL to {JsonlPath}");
     }
 
     private StringBuilder FfmpegStreamToJson(Stream ffmpegStdout, string blackColor, string whiteColor)
