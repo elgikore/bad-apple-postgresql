@@ -27,15 +27,26 @@ public class NpgsqlBadApple : IDisposable
         using var setupData = new NpgsqlCommand(File.ReadAllText(_loadNeededSqlScript), _conn);
         using var addData = new NpgsqlCommand(
             "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", _conn);
+        var stopwatchTimeDiff = new TimeDiff();
+        int lineIdx = 0;
         
         setupData.ExecuteNonQuery();
 
+        stopwatchTimeDiff.Start();
         foreach (var line in File.ReadLines(_jsonlPath))
         {
             addData.Parameters.Clear();
             addData.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
             addData.ExecuteNonQuery();
+            
+            var diffLastFrameRenderTime = stopwatchTimeDiff.GetLastFrameRenderMsAndUpdate();
+            Console.Write($"Added line {lineIdx + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
+            Console.WriteLine($@", INSERT Time: {diffLastFrameRenderTime} ms)");
+            
+            lineIdx++;
         }
+        
+        stopwatchTimeDiff.Stop();
     }
 
     public void Dispose()
