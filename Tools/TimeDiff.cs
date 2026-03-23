@@ -1,0 +1,27 @@
+using System.Diagnostics;
+
+namespace BadApplePostgreSql.Tools;
+
+public class TimeDiff
+{
+    private Stopwatch _stopwatch = new Stopwatch();
+    private long _lastFrameRenderTimeMs = 0;
+    
+    public void Start() { _stopwatch.Start(); }
+
+    public void Stop()
+    {
+        _stopwatch.Stop();
+        _stopwatch.Reset();
+    }
+    
+    public string FormattedElapsedTime() { return _stopwatch.Elapsed.ToString(@"mm\:ss\.fff"); }
+    
+    public long GetLastFrameRenderMsAndUpdate()
+    {
+        long diffMs = _stopwatch.ElapsedMilliseconds - _lastFrameRenderTimeMs;
+        _lastFrameRenderTimeMs = diffMs;
+        
+        return diffMs;
+    }
+}
