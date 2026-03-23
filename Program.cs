@@ -2,7 +2,6 @@
 
 using System.Diagnostics;
 using System.Text;
-using System.Buffers;
 using CommunityToolkit.HighPerformance;
 
 // Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
@@ -66,11 +65,11 @@ while (true)
     sbJson.Append($"\"frame{frameIdx}\" : [");
     
     
-    for (int rowI = 0; rowI < 2; rowI++)
+    for (int rowI = 0; rowI < height; rowI++)
     {
         sbFrameData.Append("{ ");
         
-        for (int colI = 0; colI < 10; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
+        for (int colI = 0; colI < width; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
         
         sbFrameData.Remove(sbFrameData.Length - 2, 2); // remove last comma
         sbFrameData.Append(" }, ");
@@ -87,4 +86,4 @@ while (true)
 sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
 sbJson.Append("\n}");
 
-Console.WriteLine(sbJson.ToString());
+File.WriteAllText($"{folderPath}/bad_apple.json", sbJson.ToString());
