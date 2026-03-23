@@ -24,6 +24,8 @@ public class NpgsqlBadApple : IDisposable
 
     public void SetupAndAddData()
     {
+        Console.WriteLine("Setting up and adding data to PostgreSQL...");
+        
         using var setupData = new NpgsqlCommand(File.ReadAllText(_loadNeededSqlScript), _conn);
         using var addData = new NpgsqlCommand(
             "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", _conn);
@@ -47,6 +49,7 @@ public class NpgsqlBadApple : IDisposable
         }
         
         stopwatchTimeDiff.Stop();
+        Console.WriteLine("Finished adding data to PostgreSQL.");
     }
 
     public void Dispose()
