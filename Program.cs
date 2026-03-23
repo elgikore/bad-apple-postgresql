@@ -1,12 +1,10 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Diagnostics;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-
 
 // Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
-string fileLocation = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/bad_apple.mp4";
+string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+string fileLocation = $"{folderPath}/bad_apple.mp4";
 
 
 // ffmpeg filters
@@ -54,10 +52,6 @@ while (true)
     }
     
     if (bytesRead < frameSize) break; // End of file
-
-    using var image = Image.LoadPixelData<L8>(framebuffer, width, height);
-    image.Save($"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/debug_frame.jpg");
-
-
+    
     // frameIdx++;
 }
