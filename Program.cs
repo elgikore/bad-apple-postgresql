@@ -1,6 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Diagnostics;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
 
 
 // IN/OUT file paths
@@ -30,7 +32,7 @@ ffmpeg.StartInfo = ffmpegArgs;
 ffmpeg.Start();
 
 // Pipe handling
-int frameSize = Convert.ToInt32(width) * Convert.ToInt32(height);
+int frameSize = Convert.ToInt32(width) * Convert.ToInt32(height); // Grayscale
 
 var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
 byte[] framebuffer = new byte[frameSize];
@@ -53,7 +55,10 @@ while (true)
     
     if (bytesRead < frameSize) break; // End of file
     
-    
+    using (var image = Image.LoadPixelData<L8>(framebuffer, 240, 180))
+    {
+        image.Save("debug_frame.jpg"); // saves as JPEG
+    }
     
     
     // frameIdx++;
