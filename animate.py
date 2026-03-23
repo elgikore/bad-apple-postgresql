@@ -1,0 +1,17 @@
+import pyautogui, time
+
+FPS = 30
+INV_FPS = 1 / FPS
+
+for i in range(5, 0, -1):
+    print(f"Switch to render_frame.sql now. It will take {i} seconds to start", end='\r', flush=True)
+    time.sleep(1)
+
+print("\nGate Open Starto!")
+for i in range(2):
+    time.sleep(INV_FPS)
+    pyautogui.click(200, 200)
+    pyautogui.hotkey("ctrl", "a")
+    pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i});")
+    pyautogui.hotkey("shift", "enter")
+    print(f"Rendered frame {i}.")
