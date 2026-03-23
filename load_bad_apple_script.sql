@@ -19,5 +19,14 @@ CREATE TABLE Bad_Apple_Frame_Table (
     Frame_Data JSONB
 );
 
+DO $$
+DECLARE
+    Frame TEXT;
+BEGIN
+    FOR Frame IN (SELECT Frame_Data FROM Bad_Apple_Frame_Table) LOOP
+        RAISE NOTICE '%', Frame;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
 
-SELECT * FROM Bad_Apple_Frame_Table;
+ROLLBACK; -- In case something goes wrong
