@@ -7,7 +7,7 @@ namespace BadApplePostgreSql.Tools;
 public class FfmpegBadApple
 {
     #region Size
-    private const int Width = 26;
+    private const int Width = 22;
     private const int Height = 100;
     #endregion
 
@@ -35,8 +35,8 @@ public class FfmpegBadApple
         #endregion
 
         #region ColorConstants
-        const string blackColor = "█████████████████";
-        const string whiteColor = "                 ";
+        const string whiteColor = "█████████████████";
+        const string blackColor = "                 ";
         #endregion
 
         #region FfmpegArgs
