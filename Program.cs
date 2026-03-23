@@ -1,6 +1,9 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.Diagnostics;
+using System.Text;
+using System.Buffers;
+using CommunityToolkit.HighPerformance;
 
 // Name of the vid should be "bad_apple.mp4". Adjust the folder path if necessary
 string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -36,6 +39,13 @@ var ffmpegStdout = ffmpeg.StandardOutput.BaseStream;
 byte[] framebuffer = new byte[frameSize];
 // int frameIdx = 0;
 
+var sbJson = new StringBuilder();
+var sbFrameRow = new StringBuilder();
+var sbFrameCol = new StringBuilder();
+
+sbJson.Append("{");
+sbFrameRow.Append("{ ");
+
 while (true)
 {
     // Since it isn't guaranteed to have a full frame size when reading, need to account for it
@@ -52,6 +62,21 @@ while (true)
     }
     
     if (bytesRead < frameSize) break; // End of file
+    
+    var framebuffer2d = new Span2D<byte>(framebuffer, height, width);
+
+    for (int i = 50; i < 51; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+            sbFrameRow.Append($"\"col{j}\" : {framebuffer2d[i, j]}, ");
+        }
+        
+        sbFrameRow.Remove(sbFrameRow.Length - 2, 2); // remove last comma
+        sbFrameRow.Append(" }");
+
+        Console.WriteLine(sbFrameRow.ToString());
+    }
     
     // frameIdx++;
 }
