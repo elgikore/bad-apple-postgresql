@@ -2,13 +2,14 @@ import pyautogui, time
 
 FPS = 30
 INV_FPS = 1 / FPS
+TOTAL_FRAMES = 6572 # From setup
 
 for i in range(5, 0, -1):
     print(f"Switch to render_frame.sql now. It will take {i} seconds to start", end='\r', flush=True)
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(2):
+for i in range(TOTAL_FRAMES):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
