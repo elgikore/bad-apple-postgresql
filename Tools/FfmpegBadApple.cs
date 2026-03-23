@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text;
 using CommunityToolkit.HighPerformance;
 
-namespace BadApplePostgreSql.Conversion;
+namespace BadApplePostgreSql.Tools;
 
 public class FfmpegBadApple
 {
