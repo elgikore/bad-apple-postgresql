@@ -69,6 +69,7 @@ public class FfmpegBadApple
         var sbJson = new StringBuilder();
         var sbFrameData = new StringBuilder();
         var stopwatch = new Stopwatch();
+        long lastFrameRenderTimeMs = 0;
         
         const int frameSize = Width * Height;
         byte[] framebuffer = new byte[frameSize]; // Grayscale
@@ -119,9 +120,12 @@ public class FfmpegBadApple
             
             sbFrameData.Clear(); // Reset frame entry
 
-            Console.WriteLine($@"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatch.Elapsed:mm\:ss\.fff})");
+            var diffLastFrameRenderTime = stopwatch.ElapsedMilliseconds - lastFrameRenderTimeMs;
+            Console.Write($@"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatch.Elapsed:mm\:ss\.fff}");
+            Console.WriteLine($@", Frame Render Time: {diffLastFrameRenderTime} ms)");
             
             frameIdx++;
+            lastFrameRenderTimeMs = diffLastFrameRenderTime;
             #endregion
         }
         
