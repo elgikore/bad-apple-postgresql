@@ -41,8 +41,6 @@ int frameIdx = 0;
 var sbJson = new StringBuilder();
 var sbFrameData = new StringBuilder();
 
-sbJson.Append("{\n");
-
 while (true)
 {
     // Since it isn't guaranteed to have a full frame size when reading, need to account for it
@@ -62,6 +60,7 @@ while (true)
     
     var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape
 
+    sbJson.Append("{ ");
     sbJson.Append($"\"frame{frameIdx}\" : [");
     
     
@@ -77,13 +76,10 @@ while (true)
 
     sbJson.Append(sbFrameData);
     sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
-    sbJson.Append("],\n");
+    sbJson.Append("]}\n");
     sbFrameData.Clear(); // Reset frame entry
     
     frameIdx++;
 }
-
-sbJson.Remove(sbJson.Length - 2, 2); // remove last comma
-sbJson.Append("\n}");
 
 File.WriteAllText($"{folderPath}/bad_apple.json", sbJson.ToString());
