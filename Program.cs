@@ -16,23 +16,5 @@ string projectPath = Directory.GetParent(Directory.GetCurrentDirectory())! // fr
 var ffmpegBadApple = new FfmpegBadApple(folderPath);
 ffmpegBadApple.ConvertToJson();
 
-// This should be the exact details or else the whole script fails
-string connString = "Host=localhost;Port=5432;Database=myDatabaseName;Username=myuser;Password=mypassword";
-
-using var conn = new NpgsqlConnection(connString);
-conn.Open();
-
-
-
-using var setupData = new NpgsqlCommand(File.ReadAllText($"{projectPath}/load_needed_things.sql"), conn);
-using var addData = new NpgsqlCommand(
-    "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", conn);
-
-setupData.ExecuteNonQuery();
-
-foreach (var line in File.ReadLines($"{folderPath}/bad_apple.jsonl"))
-{
-    addData.Parameters.Clear();
-    addData.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
-    addData.ExecuteNonQuery();
-}
+using var npgsqlBadApple = new NpgsqlBadApple(projectPath, ffmpegBadApple.JsonlPath);
+npgsqlBadApple.SetupAndAddData();
