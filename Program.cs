@@ -11,8 +11,8 @@ string fileLocation = $"{folderPath}/bad_apple.mp4";
 
 
 // ffmpeg filters
-const int width = 48;
-const int height = 136;
+const int width = 36;
+const int height = 146;
 const string fps = "fps=30";
 string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
 const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
@@ -42,6 +42,9 @@ int frameIdx = 0;
 var sbJson = new StringBuilder();
 var sbFrameData = new StringBuilder();
 
+const string blackColor = "█████████████████";
+const string whiteColor = "                 ";
+
 while (true)
 {
     // Since it isn't guaranteed to have a full frame size when reading, need to account for it
@@ -68,8 +71,12 @@ while (true)
     for (int rowI = 0; rowI < height; rowI++)
     {
         sbFrameData.Append("{ ");
-        
-        for (int colI = 0; colI < width; colI++) sbFrameData.Append($"\"col{colI}\" : {framebuffer2d[rowI, colI]}, ");
+
+        for (int colI = 0; colI < width; colI++)
+        {
+            string color = framebuffer2d[rowI, colI] == 255 ? whiteColor : blackColor;
+            sbFrameData.Append($"\"col{colI}\" : \"{color}\", ");
+        }
         
         sbFrameData.Remove(sbFrameData.Length - 2, 2); // remove last comma
         sbFrameData.Append(" }, ");
