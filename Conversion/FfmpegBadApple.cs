@@ -7,12 +7,12 @@ namespace BadApplePostgreSql.Conversion;
 public class FfmpegBadApple
 {
     #region Size
-    private const int width = 26;
-    private const int height = 100;
+    private const int Width = 26;
+    private const int Height = 100;
     #endregion
 
-    private string _folderPath;
-    private string _fileLocation;
+    private readonly string _folderPath;
+    private readonly string _fileLocation;
 
     public FfmpegBadApple(string folderPath)
     {
@@ -29,7 +29,7 @@ public class FfmpegBadApple
         const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
         const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses either
                                                                          // black or white
-        string nearestNeighbor = $"scale={width}:{height}:flags=neighbor";
+        string nearestNeighbor = $"scale={Width}:{Height}:flags=neighbor";
         #endregion
 
         #region ColorConstants
@@ -43,10 +43,13 @@ public class FfmpegBadApple
             FileName = "ffmpeg",
             Arguments = $"-ss 5 -i \"{_fileLocation}\" -vf \"{fps},{nearestNeighbor},{toGrayscale},{cleanupArtifacts}\" -f rawvideo -pix_fmt gray -frames:v 2 -",
             RedirectStandardOutput = true,
+            RedirectStandardError = true, // Discard stderr
             UseShellExecute = false,
             CreateNoWindow = true
         };
         #endregion
+
+        Console.WriteLine("Converting Bad Apple file...");
         
         using var ffmpeg = new Process();
         ffmpeg.StartInfo = ffmpegArgs;
@@ -56,18 +59,22 @@ public class FfmpegBadApple
         var sbJson = FfmpegStreamToJson(ffmpegStdout, blackColor, whiteColor);
         ffmpeg.Close();
         
-        File.WriteAllText($"{_folderPath}/bad_apple.jsonl", sbJson.ToString());
+        string jsonlPath = Path.Combine(_folderPath, "bad_apple.jsonl");
+        File.WriteAllText(jsonlPath, sbJson.ToString());
+        Console.WriteLine($"Saved JSONL to {jsonlPath}");
     }
 
     private StringBuilder FfmpegStreamToJson(Stream ffmpegStdout, string blackColor, string whiteColor)
     {
         var sbJson = new StringBuilder();
         var sbFrameData = new StringBuilder();
+        var stopwatch = new Stopwatch();
         
-        const int frameSize = width * height;
+        const int frameSize = Width * Height;
         byte[] framebuffer = new byte[frameSize]; // Grayscale
         int frameIdx = 0;
         
+        stopwatch.Start();
         while (true)
         {
             #region ReadBuffer
@@ -88,15 +95,15 @@ public class FfmpegBadApple
             #endregion
 
             #region WriteJson
-            var framebuffer2d = new Span2D<byte>(framebuffer, height, width); // Same as numpy.reshape but only 2D
+            var framebuffer2d = new Span2D<byte>(framebuffer, Height, Width); // Same as numpy.reshape but only 2D
             sbJson.Append("{ ");
             sbJson.Append($"\"frame{frameIdx}\" : [");
             
-            for (int rowI = 0; rowI < height; rowI++)
+            for (int rowI = 0; rowI < Height; rowI++)
             {
                 sbFrameData.Append("{ ");
 
-                for (int colI = 0; colI < width; colI++)
+                for (int colI = 0; colI < Width; colI++)
                 {
                     string color = framebuffer2d[rowI, colI] == 255 ? whiteColor : blackColor;
                     sbFrameData.Append($"\"col{colI}\" : \"{color}\", ");
@@ -111,6 +118,9 @@ public class FfmpegBadApple
             sbJson.Append("]}\n");
             
             sbFrameData.Clear(); // Reset frame entry
+
+            Console.WriteLine($@"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatch.Elapsed:mm\:ss\.fff})");
+            
             frameIdx++;
             #endregion
         }
