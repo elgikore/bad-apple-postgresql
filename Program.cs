@@ -1,7 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using BadApplePostgreSql.Tools;
-using Npgsql;
 
 // Folder path that contains "bad_apple.mp4". Adjust if necessary
 string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
