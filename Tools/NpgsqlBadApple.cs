@@ -43,12 +43,13 @@ public class NpgsqlBadApple : IDisposable
             addData.ExecuteNonQuery();
             
             var diffLastFrameRenderTime = stopwatchTimeDiff.GetLastFrameRenderMsAndUpdate();
-            Console.Write($"Added line {i + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
-            Console.WriteLine($@", INSERT Time: {diffLastFrameRenderTime} ms)");
+            Console.Write($"\rAdded line {i + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
+            Console.Write($", INSERT Time: {diffLastFrameRenderTime} ms) ");
         }
         
         stopwatchTimeDiff.Stop();
-        Console.WriteLine("Finished adding data to PostgreSQL.");
+        
+        Console.WriteLine("\nFinished adding data to PostgreSQL.");
     }
 
     public void Dispose()

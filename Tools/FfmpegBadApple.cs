@@ -29,8 +29,8 @@ public class FfmpegBadApple
         #region PostProcessing
         const string fps = "fps=30";
         const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
-        const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses either
-                                                                         // black or white
+        const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses
+                                                                         // either black or white
         string nearestNeighbor = $"scale={Width}:{Height}:flags=neighbor";
         #endregion
 
@@ -122,12 +122,14 @@ public class FfmpegBadApple
             sbFrameData.Clear(); // Reset frame entry
 
             var diffLastFrameRenderTime = stopwatchTimeDiff.GetLastFrameRenderMsAndUpdate();
-            Console.Write($"Rendered frame {frameIdx + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
-            Console.WriteLine($@", Frame Render Time: {diffLastFrameRenderTime} ms)");
+            Console.Write($"\rRendered frame {frameIdx + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
+            Console.Write($@", Frame Render Time: {diffLastFrameRenderTime} ms) ");
             
             frameIdx++;
             #endregion
         }
+
+        Console.WriteLine(); // To create a new line
         
         stopwatchTimeDiff.Stop();
         
