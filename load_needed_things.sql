@@ -28,9 +28,7 @@ RETURNS TABLE (
     col10 CHAR(17), col11 CHAR(17), col12 CHAR(17), col13 CHAR(17), col14 CHAR(17),
     col15 CHAR(17), col16 CHAR(17), col17 CHAR(17), col18 CHAR(17), col19 CHAR(17),
     col20 CHAR(17), col21 CHAR(17), col22 CHAR(17), col23 CHAR(17), col24 CHAR(17),
-    col25 CHAR(17), col26 CHAR(17), col27 CHAR(17), col28 CHAR(17), col29 CHAR(17),
-    col30 CHAR(17), col31 CHAR(17), col32 CHAR(17), col33 CHAR(17), col34 CHAR(17),
-    col35 CHAR(17)
+    col25 CHAR(17)
 ) AS $$
 DECLARE
     Frame TEXT;
@@ -45,14 +43,12 @@ BEGIN
         ', '
     )
     INTO Cols
-    FROM generate_series(0, 35) AS g(colNum);
+    FROM generate_series(0, 25) AS g(colNum);
 
     Frame_Num := format('frame%s', frame_i);
 
 
     Sql := format('SELECT * FROM json_table(%L::jsonb->''%s'', ''$[*]'' COLUMNS (%s))', Frame, Frame_Num, Cols);
-
-    RAISE NOTICE 'SQL: %', sql;
     RETURN QUERY EXECUTE Sql;
 END;
 $$ LANGUAGE plpgsql;
