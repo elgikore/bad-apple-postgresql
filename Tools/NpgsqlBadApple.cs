@@ -30,22 +30,21 @@ public class NpgsqlBadApple : IDisposable
         using var addData = new NpgsqlCommand(
             "INSERT INTO Bad_Apple_Frame_Table(Frame_Data) VALUES (@json)", _conn);
         var stopwatchTimeDiff = new TimeDiff();
-        int lineIdx = 0;
-        
         setupData.ExecuteNonQuery();
+        
+        // Don't use ReadLines, it is much slower (20-45ms ReadLines vs. 3-10ms ReadAllLines) 
+        var jsonLData = File.ReadAllLines(_jsonlPath).AsSpan();
 
         stopwatchTimeDiff.Start();
-        foreach (var line in File.ReadLines(_jsonlPath))
+        for (int i = 0; i < jsonLData.Length; i++)
         {
             addData.Parameters.Clear();
-            addData.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, line);
+            addData.Parameters.AddWithValue("json", NpgsqlTypes.NpgsqlDbType.Jsonb, jsonLData[i]);
             addData.ExecuteNonQuery();
             
             var diffLastFrameRenderTime = stopwatchTimeDiff.GetLastFrameRenderMsAndUpdate();
-            Console.Write($"Added line {lineIdx + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
+            Console.Write($"Added line {i + 1}. (Elapsed: {stopwatchTimeDiff.FormattedElapsedTime()}");
             Console.WriteLine($@", INSERT Time: {diffLastFrameRenderTime} ms)");
-            
-            lineIdx++;
         }
         
         stopwatchTimeDiff.Stop();
