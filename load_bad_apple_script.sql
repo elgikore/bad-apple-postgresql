@@ -1,6 +1,13 @@
+DO $$
+BEGIN
+    IF current_database() <> 'myDatabaseName' THEN
+        RAISE EXCEPTION 'This script can only be run on myDatabaseName.';
+    END IF;
 
-
-
+    IF inet_server_addr() IS NOT NULL AND inet_server_addr() NOT IN ('127.0.0.1', '::1') THEN
+        RAISE EXCEPTION 'This script can only be run on localhost.';
+    END IF;
+END $$;
 
 
 
