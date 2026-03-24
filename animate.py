@@ -1,6 +1,6 @@
 import pyautogui, time
 
-FPS = 2 # So that the PostgreSQL (Database Client) plugin can keep up
+FPS = 2 # Reduce flicker in Results tab in PostgreSQL Microsoft plugin
 INV_FPS = 1 / FPS
 TOTAL_FRAMES = 6572 # From setup
 
@@ -11,7 +11,7 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(1400, 1500):
+for i in range(TOTAL_FRAMES):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
