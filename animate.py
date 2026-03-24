@@ -11,7 +11,7 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(1450, 1600):
+for i in range(TOTAL_FRAMES):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
@@ -19,9 +19,6 @@ for i in range(1450, 1600):
     # LIMIT is PostgreSQL (Database Client)'s specific quirk
     pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i}) LIMIT 116;") 
     pyautogui.hotkey("ctrl", "a")
-    
-    # SQLTools Specific
     pyautogui.hotkey("ctrl", "enter")
 
-    
     print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}. ", end='\r', flush=True)
