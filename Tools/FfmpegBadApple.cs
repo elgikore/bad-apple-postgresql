@@ -8,7 +8,7 @@ public class FfmpegBadApple
 {
     #region Size
     private const int Width = 26;
-    private const int Height = 142;
+    private const int Height = 116;
     #endregion
 
     private readonly string _folderPath;
