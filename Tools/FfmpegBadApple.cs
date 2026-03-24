@@ -27,10 +27,11 @@ public class FfmpegBadApple
     public void ConvertToJson()
     {
         #region PostProcessing
-        const string fps = "fps=30";
+        const string fps = "fps=14"; // So that it ends with a VS Code crash lol
         const string toGrayscale = "format=gray"; // to remove color artifacts after downsizing
         const string cleanupArtifacts = "lut=y='if(gt(val,128),255,0)'"; // cleanup artifacts since the vid only uses
                                                                          // either black or white
+                                                                         
         string nearestNeighbor = $"scale={Width}:{Height}:flags=neighbor";
         #endregion
 
