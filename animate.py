@@ -2,8 +2,7 @@ from pathlib import Path
 import pyautogui
 import time, subprocess, shutil
 
-SCRIPT_FPS = 4 # Speed of pasting and running the sql command
-SCRIPT_SPF = 1 / SCRIPT_FPS # Seconds per frame
+SCREENSHOT_DELAY = 1.5
 
 # Bad Apple FPS
 ORIG_FPS = 30
@@ -22,20 +21,19 @@ if not Path.exists(FRAME_FOLDER):
 for i in range(5, 0, -1):
     second_string = "seconds" if i > 1 else "second"
     
-    print(f"Switch to render_frame.sql now. It will take {i} {second_string} to start. ", end='\r', flush=True)
+    print(f"Switch to render_frame.sql now. {i} {second_string} remaining. ", end='\r', flush=True)
     time.sleep(1)
 
 
 print("\nGate Open Starto!")
-for i in range(0, 500):
-    time.sleep(SCRIPT_SPF)
+for i in range(0, 250):
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
     
     pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i});") 
     pyautogui.hotkey("shift", "enter")
     
-    time.sleep(0.2) # Delay before screenshot
+    time.sleep(SCREENSHOT_DELAY) # Delay before screenshot
     
     # Can't use PyAutoGUI screenshot in KDE Wayland
     subprocess.run(f"spectacle -b -n -o {FRAME_FOLDER / f"frame_{i:05d}.ppm"}", shell=True) 
@@ -44,7 +42,11 @@ for i in range(0, 500):
 
 
 print("Finished rendering. Compiling as video using ffmpeg...")
+subprocess.run(f"ffmpeg -framerate {SCREENSHOT_FPS} -i {FRAME_FOLDER / "frame_%05d.ppm"} -r {ORIG_FPS} {HOME_FOLDER / "bad_apple_posgres.mp4"}", shell=True)
 
 # Clean up
-# if Path.exists(FRAME_FOLDER):
-#     shutil.rmtree(FRAME_FOLDER)
+if Path.exists(FRAME_FOLDER):
+    shutil.rmtree(FRAME_FOLDER)
+    
+
+print("Finished compiling video. Removed the temporary frames folder.")
