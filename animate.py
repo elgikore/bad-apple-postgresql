@@ -1,6 +1,6 @@
 import pyautogui, time
 
-FPS = 15 # So that the PostgreSQL (Database Client) plugin can keep up
+FPS = 2 # So that the PostgreSQL (Database Client) plugin can keep up
 INV_FPS = 1 / FPS
 TOTAL_FRAMES = 6572 # From setup
 
@@ -11,14 +11,12 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 print("\nGate Open Starto!")
-for i in range(TOTAL_FRAMES):
+for i in range(1400, 1500):
     time.sleep(INV_FPS)
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
     
-    # LIMIT is PostgreSQL (Database Client)'s specific quirk
-    pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i}) LIMIT 116;") 
-    pyautogui.hotkey("ctrl", "a")
-    pyautogui.hotkey("ctrl", "enter")
+    pyautogui.write(f"SELECT * FROM expand_bad_apple_frame({i});") 
+    pyautogui.hotkey("shift", "enter")
 
     print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}. ", end='\r', flush=True)
