@@ -2,7 +2,7 @@ from pathlib import Path
 import pyautogui
 import time, subprocess, shutil
 
-SCREENSHOT_DELAY = 1.5
+SCREENSHOT_DELAY = 1.6
 
 # Bad Apple FPS
 ORIG_FPS = 30
