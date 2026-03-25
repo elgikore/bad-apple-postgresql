@@ -7,8 +7,10 @@ Requirements:
 - Spectacle (since PyAutoGUI screenshots don't work in KDE Wayland)
 
 Specific Libraries:
+
 C#:
 - CommunityToolkit.HighPerformance (Span2D)
 - Npgsql (C# PostgreSQL)
+
 Python:
 - PyAutoGUI
