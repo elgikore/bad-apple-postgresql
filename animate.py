@@ -25,6 +25,7 @@ for i in range(5, 0, -1):
     time.sleep(1)
 
 
+# This takes a long time to render, roughly ~2h 30m
 print("\nGate Open Starto!")
 for i in range(TOTAL_FRAMES):
     pyautogui.click(200, 200)
