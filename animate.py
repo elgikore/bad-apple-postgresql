@@ -2,7 +2,7 @@ from pathlib import Path
 import pyautogui
 import time, subprocess, shutil
 
-SCREENSHOT_DELAY = 1.6
+SCREENSHOT_DELAY = 2
 
 # Bad Apple FPS
 ORIG_FPS = 30
@@ -26,7 +26,7 @@ for i in range(5, 0, -1):
 
 
 print("\nGate Open Starto!")
-for i in range(0, 250):
+for i in range(TOTAL_FRAMES):
     pyautogui.click(200, 200)
     pyautogui.hotkey("ctrl", "a")
     
@@ -37,6 +37,7 @@ for i in range(0, 250):
     
     # Can't use PyAutoGUI screenshot in KDE Wayland
     subprocess.run(f"spectacle -b -n -o {FRAME_FOLDER / f"frame_{i:05d}.ppm"}", shell=True) 
+    time.sleep(0.3)
 
     print(f"Rendered frame {i + 1}/{TOTAL_FRAMES}. Saved frame.", end='\r', flush=True)
 
