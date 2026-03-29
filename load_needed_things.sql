@@ -19,8 +19,8 @@ CREATE TABLE Bad_Apple_Frame_Table (
 );
 
 
-DROP FUNCTION IF EXISTS expand_bad_apple_frame(frame_i int);
-CREATE OR REPLACE FUNCTION expand_bad_apple_frame(frame_i int)
+DROP FUNCTION IF EXISTS expand_bad_apple_frame;
+CREATE OR REPLACE FUNCTION expand_bad_apple_frame(frame_i INT)
 RETURNS TABLE (
     -- Need to hardcode colNames
     col0 CHAR(17), col1 CHAR(17), col2 CHAR(17), col3 CHAR(17), col4 CHAR(17),
